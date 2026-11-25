@@ -1485,3 +1485,28 @@ footer address, footer a.plain { font-size: 14px; line-height: 1.7; }
   .nav-logo { width: 30px; }
   .nav-mark { gap: 10px; }
 }
+
+/* SEO-PASS: project stories, service pages, service links (25 Nov 2026) */
+.project-story { max-width: 760px; margin: 56px auto 0; text-align: center; }
+.project-story[open] { text-align: left; }
+.project-story-toggle { display: inline-block; cursor: pointer; list-style: none; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-ink-soft); padding-bottom: 4px; border-bottom: 1px solid var(--c-line); }
+.project-story-toggle::-webkit-details-marker { display: none; }
+.project-story-toggle:hover { color: var(--c-ink); border-color: var(--c-ink); }
+.project-story[open] .project-story-toggle { display: block; width: max-content; margin: 0 auto 36px; }
+.project-story .project-story-title { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; margin: 0 0 22px; }
+.project-facts { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 0 0 30px; padding: 0 0 26px; border-bottom: 1px solid var(--c-line); }
+.project-facts div { margin: 0; }
+.project-facts dt { font-family: var(--font-accent); font-size: 15px; letter-spacing: 0.06em; color: var(--c-sage); }
+.project-facts dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 21px; color: var(--c-ink); }
+.project-story-body p, .service-body .body-copy p { margin: 0 0 18px; }
+.project-story-more { margin: 26px 0 0; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 15px; color: var(--c-ink-soft); }
+.service-body { max-width: 760px; margin: 0 auto; }
+.service-body h2.headline { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; margin: 56px 0 18px; }
+.service-body h2.headline:first-child { margin-top: 0; }
+.service-links-block { text-align: center; margin: 56px auto 0; }
+.service-links-block .eyebrow { display: block; }
+.service-links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; }
+.service-links a { font-family: var(--font-display); font-size: 23px; color: var(--c-ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
+.service-links a:hover { border-color: var(--c-ink); }
+.service-home-link { margin: 44px 0 0; }
+/* /SEO-PASS */
