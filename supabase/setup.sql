@@ -165,6 +165,64 @@ $$;
 revoke all on function public.admin_set_password(uuid, text) from public, anon;
 grant execute on function public.admin_set_password(uuid, text) to authenticated;
 
+-- ---------- Only Steve can create logins ----------
+-- Public sign-up is switched OFF in the dashboard (Authentication ->
+-- Sign In / Providers -> "Allow new users to sign up" = off), so nobody
+-- can make an account from the website. Steve's "Create client" button
+-- calls this function instead; it refuses anyone who isn't the admin.
+create or replace function public.admin_create_client(new_username text, new_name text, new_password text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  uname text := lower(regexp_replace(coalesce(new_username, ''), '\s+', '', 'g'));
+  uemail text;
+  uid uuid := gen_random_uuid();
+begin
+  if not public.is_admin() then
+    raise exception 'Only the studio can create logins';
+  end if;
+  if uname !~ '^[a-z0-9._-]{3,40}$' then
+    raise exception 'Username must be 3-40 letters or numbers';
+  end if;
+  if char_length(coalesce(new_password, '')) < 8 then
+    raise exception 'Password must be at least 8 characters';
+  end if;
+  uemail := uname || '@users.justbuild.com.sg';
+  if exists (select 1 from public.profiles where username = uname)
+     or exists (select 1 from auth.users where email = uemail) then
+    raise exception 'That username is taken';
+  end if;
+
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password,
+    email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, email_change, email_change_token_new, recovery_token)
+  values ('00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', uemail,
+    extensions.crypt(new_password, extensions.gen_salt('bf')), now(),
+    '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
+
+  insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+  values (gen_random_uuid(), uid, uid::text,
+    jsonb_build_object('sub', uid::text, 'email', uemail, 'email_verified', true),
+    'email', now(), now(), now());
+
+  insert into public.profiles (id, username, name, role)
+  values (uid, uname, coalesce(trim(new_name), ''), 'client');
+  return uid;
+end;
+$$;
+revoke all on function public.admin_create_client(text, text, text) from public, anon;
+grant execute on function public.admin_create_client(text, text, text) to authenticated;
+
+-- Remove any login that has no profile (e.g. someone who signed up
+-- while public sign-up was still on). They could never see anything,
+-- but they shouldn't exist either. Steve's own login always has a profile.
+delete from auth.users u
+where not exists (select 1 from public.profiles p where p.id = u.id)
+  and u.email not in ('steve@justbuild.com.sg', 'steve@users.justbuild.com.sg');
+
 -- ============================================================
 -- AFTER creating Steve's login (Authentication -> Users -> Add user,
 -- email  steve@users.justbuild.com.sg , tick "Auto Confirm User"),

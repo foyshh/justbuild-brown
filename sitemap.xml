@@ -7,91 +7,91 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/portfolio.html</loc>
+    <loc>https://justbuild.com.sg/portfolio</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/about.html</loc>
+    <loc>https://justbuild.com.sg/about</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/contact.html</loc>
+    <loc>https://justbuild.com.sg/contact</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/obsidian.html</loc>
+    <loc>https://justbuild.com.sg/projects/obsidian</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/sundial.html</loc>
+    <loc>https://justbuild.com.sg/projects/sundial</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/cairnhill.html</loc>
+    <loc>https://justbuild.com.sg/projects/cairnhill</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/cobalt.html</loc>
+    <loc>https://justbuild.com.sg/projects/cobalt</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/lattice.html</loc>
+    <loc>https://justbuild.com.sg/projects/lattice</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/projects/meridian.html</loc>
+    <loc>https://justbuild.com.sg/projects/meridian</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/privacy-policy.html</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://justbuild.com.sg/terms-of-service.html</loc>
+    <loc>https://justbuild.com.sg/privacy-policy</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/services/landed-home-interiors.html</loc>
+    <loc>https://justbuild.com.sg/terms-of-service</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://justbuild.com.sg/services/landed-home-interiors</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/services/shophouse-interiors.html</loc>
+    <loc>https://justbuild.com.sg/services/shophouse-interiors</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/services/black-and-white-bungalow-interiors.html</loc>
+    <loc>https://justbuild.com.sg/services/black-and-white-bungalow-interiors</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://justbuild.com.sg/services/office-interior-design.html</loc>
+    <loc>https://justbuild.com.sg/services/office-interior-design</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

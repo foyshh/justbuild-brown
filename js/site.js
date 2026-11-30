@@ -1,3 +1,10 @@
+// Clean address bar: old links (about.html, index.html) still work, but the
+// address shows /about and / instead.
+(function () {
+  var p = location.pathname, c = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  if (c !== p && window.history && history.replaceState) history.replaceState(null, '', c + location.search + location.hash);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // Ambient background: a calm colour wash on <body> that drifts on
   // its own, slowly, all the time. Actively scrolling adds a small

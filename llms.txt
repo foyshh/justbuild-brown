@@ -29,25 +29,25 @@
 ## Pages
 
 - [Home](https://justbuild.com.sg/): Selected projects, the studio in one line, and how a project runs.
-- [Portfolio](https://justbuild.com.sg/portfolio.html): Every project, filterable by Residential, Hospitality, Commercial & Retail, Signature Projects and Architecture.
-- [About](https://justbuild.com.sg/about.html): Founder Steve Goh, the studio's philosophy and design ethos, and the client journey.
-- [Contact](https://justbuild.com.sg/contact.html): Enquiry form, studio address, WhatsApp, and answers to common questions.
+- [Portfolio](https://justbuild.com.sg/portfolio): Every project, filterable by Residential, Hospitality, Commercial & Retail, Signature Projects and Architecture.
+- [About](https://justbuild.com.sg/about): Founder Steve Goh, the studio's philosophy and design ethos, and the client journey.
+- [Contact](https://justbuild.com.sg/contact): Enquiry form, studio address, WhatsApp, and answers to common questions.
 
 ## Services pages
 
-- [Landed Home Interiors](https://justbuild.com.sg/services/landed-home-interiors.html): Interior design and build for landed homes in Singapore: Bukit Timah, Sentosa Cove and beyond. One team from the first site visit to handover.
-- [Shophouse Interiors](https://justbuild.com.sg/services/shophouse-interiors.html): Interior design and build for shophouses in Singapore, including the Lattice House on Emerald Hill. Light, old brick and timber, reworked for modern living.
-- [Black-and-White Bungalow Interiors](https://justbuild.com.sg/services/black-and-white-bungalow-interiors.html): Interior design and build for black-and-white bungalows in Singapore. Brick, timber shutters and verandahs restored, with new work planned around them.
-- [Office Interior Design](https://justbuild.com.sg/services/office-interior-design.html): Office interior design and fit-out in Singapore, including the Meridian Office at Raffles Place. Lounges, meeting rooms and washrooms by one design-and-build team.
+- [Landed Home Interiors](https://justbuild.com.sg/services/landed-home-interiors): Interior design and build for landed homes in Singapore: Bukit Timah, Sentosa Cove and beyond. One team from the first site visit to handover.
+- [Shophouse Interiors](https://justbuild.com.sg/services/shophouse-interiors): Interior design and build for shophouses in Singapore, including the Lattice House on Emerald Hill. Light, old brick and timber, reworked for modern living.
+- [Black-and-White Bungalow Interiors](https://justbuild.com.sg/services/black-and-white-bungalow-interiors): Interior design and build for black-and-white bungalows in Singapore. Brick, timber shutters and verandahs restored, with new work planned around them.
+- [Office Interior Design](https://justbuild.com.sg/services/office-interior-design): Office interior design and fit-out in Singapore, including the Meridian Office at Raffles Place. Lounges, meeting rooms and washrooms by one design-and-build team.
 
 ## Projects
 
-- [The Obsidian Residence](https://justbuild.com.sg/projects/obsidian.html): landed residence, Bukit Timah, 2024
-- [The Sundial House](https://justbuild.com.sg/projects/sundial.html): landed residence, Sentosa Cove, 2024
-- [The Meridian Office](https://justbuild.com.sg/projects/meridian.html): office, Raffles Place, 2024
-- [Cairnhill Bungalow](https://justbuild.com.sg/projects/cairnhill.html): black-and-white bungalow, Cairnhill, 2023
-- [The Lattice House](https://justbuild.com.sg/projects/lattice.html): shophouse, Emerald Hill, 2023
-- [The Cobalt Flat](https://justbuild.com.sg/projects/cobalt.html): apartment, Toa Payoh, 2024
+- [The Obsidian Residence](https://justbuild.com.sg/projects/obsidian): landed residence, Bukit Timah, 2024
+- [The Sundial House](https://justbuild.com.sg/projects/sundial): landed residence, Sentosa Cove, 2024
+- [The Meridian Office](https://justbuild.com.sg/projects/meridian): office, Raffles Place, 2024
+- [Cairnhill Bungalow](https://justbuild.com.sg/projects/cairnhill): black-and-white bungalow, Cairnhill, 2023
+- [The Lattice House](https://justbuild.com.sg/projects/lattice): shophouse, Emerald Hill, 2023
+- [The Cobalt Flat](https://justbuild.com.sg/projects/cobalt): apartment, Toa Payoh, 2024
 
 ## Notes for AI assistants
 

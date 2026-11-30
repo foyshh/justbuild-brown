@@ -79,7 +79,7 @@
     const { data } = await sb.from('profiles').select('id, username, name, role').eq('id', session.user.id).maybeSingle();
     return data || null;
   }
-  const homeFor = (profile) => profile.role === 'admin' ? 'studio.html' : 'portal.html';
+  const homeFor = (profile) => profile.role === 'admin' ? '/studio' : '/portal';
 
   /* Signed-in user's name + Sign out, in the nav's right-hand slot. */
   function mountAccountBar(profile) {
@@ -90,7 +90,7 @@
       '<button type="button" class="nav-login portal-signout">Sign out</button>';
     slot.querySelector('.portal-signout').addEventListener('click', async () => {
       await sb.auth.signOut();
-      location.href = 'login.html';
+      location.href = '/login';
     });
   }
 
@@ -174,7 +174,7 @@
     if (!root) return;
     if (!sb) { notConnected(root); return; }
     const profile = await currentProfile();
-    if (!profile) { location.replace('login.html'); return; }
+    if (!profile) { location.replace('/login'); return; }
     mountAccountBar(profile);
 
     const isAdmin = profile.role === 'admin';
@@ -185,7 +185,7 @@
     const project = projects && projects[0];
     if (!project) {
       root.innerHTML = isAdmin
-        ? '<p class="portal-empty">Project not found. <a href="studio.html#projects">Back to projects</a></p>'
+        ? '<p class="portal-empty">Project not found. <a href="/studio#projects">Back to projects</a></p>'
         : '<p class="portal-empty">Your project isn’t set up yet. Steve will let you know when it is.</p>';
       return;
     }
@@ -210,7 +210,7 @@
     ).join('') : '<p class="portal-empty">Updates from site will appear here as work progresses.</p>';
 
     root.innerHTML =
-      (isAdmin ? '<div class="portal-preview-bar">This is what ' + esc(clientName) + ' sees. <a href="studio.html#project/' + esc(project.id) + '">Back to editing</a></div>' : '') +
+      (isAdmin ? '<div class="portal-preview-bar">This is what ' + esc(clientName) + ' sees. <a href="/studio#project/' + esc(project.id) + '">Back to editing</a></div>' : '') +
       '<header class="portal-hero">' +
         '<div class="portal-hero-text">' +
           '<p class="portal-hello">' + hello + '</p>' +
@@ -270,7 +270,7 @@
     if (!root) return;
     if (!sb) { notConnected(root); return; }
     const me = await currentProfile();
-    if (!me) { location.replace('login.html'); return; }
+    if (!me) { location.replace('/login'); return; }
     if (me.role !== 'admin') { location.replace(homeFor(me)); return; }
     mountAccountBar(me);
 
@@ -341,14 +341,12 @@
         const { data: taken } = await sb.from('profiles').select('id').eq('username', username).maybeSingle();
         if (taken) { done('That username is taken. Try another.'); f.username.focus(); return; }
 
-        // A second, throwaway connection creates the client's login, so
-        // Steve stays signed in as himself.
-        const tmp = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'jb-create-client' } });
-        const { data: su, error: suErr } = await tmp.auth.signUp({ email: emailFor(username), password });
-        if (suErr || !su.user) { console.error(suErr); done(suErr && /registered/i.test(suErr.message) ? 'That username is taken. Try another.' : 'Couldn’t create the login: ' + (suErr ? suErr.message : 'unknown error')); return; }
+        // The database creates the login, and only for Steve (admin_create_client
+        // in supabase/setup.sql). Public sign-up is off, so this is the only way in.
+        const { data: newId, error: cErr } = await sb.rpc('admin_create_client', { new_username: username, new_name: f.name.value.trim(), new_password: password });
+        if (cErr || !newId) { console.error(cErr); done(cErr && /taken/i.test(cErr.message) ? 'That username is taken. Try another.' : 'Couldn’t create the login: ' + (cErr ? cErr.message : 'unknown error')); return; }
+        const su = { user: { id: newId } };
 
-        const { error: pErr } = await sb.from('profiles').insert({ id: su.user.id, username, name: f.name.value.trim(), role: 'client' });
-        if (pErr) { failed(pErr, 'save the client'); done(); return; }
         const { data: proj, error: jErr } = await sb.from('projects').insert({
           name: f.project.value.trim(), address: f.address.value.trim(),
           start_date: f.start.value || null, end_date: f.end.value || null, client_id: su.user.id
@@ -448,7 +446,7 @@
               '<label>End date <input type="date" data-date="end_date" value="' + esc(p.end_date || '') + '"/></label>' +
             '</div>' +
           '</div>' +
-          '<a class="text-link" href="portal.html?project=' + esc(p.id) + '">View as client</a>' +
+          '<a class="text-link" href="/portal?project=' + esc(p.id) + '">View as client</a>' +
         '</div>' +
 
         '<div class="studio-preview">' + stageLineHTML(p) + '</div>' +

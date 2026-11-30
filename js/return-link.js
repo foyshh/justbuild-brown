@@ -1,5 +1,5 @@
 /* Return link.
-   The service pages (services/*.html) are reached mostly from Google and
+   The service pages (/services/...) are reached mostly from Google and
    aren't in the main menu. When someone moves from one of them to the
    rest of the site, a small "Back to ..." tag sits in the bottom-left
    corner so they can get back to where they started. Nobody else ever
@@ -9,7 +9,7 @@
   function read() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function write(v) { try { v ? sessionStorage.setItem(KEY, JSON.stringify(v)) : sessionStorage.removeItem(KEY); } catch (e) {} }
 
-  var onService = /\/services\/[^\/]+\.html$/.test(location.pathname);
+  var onService = /\/services\/[^\/.]+(\.html)?$/.test(location.pathname);
   if (onService) {
     var h1 = document.querySelector('h1');
     var label = h1 ? (h1.childNodes[0] && h1.childNodes[0].textContent || h1.textContent).trim() : document.title;
