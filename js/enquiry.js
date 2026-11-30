@@ -15,7 +15,7 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!sb) { say('Sorry, the form isn’t working right now. Please email steve@justbuild.com.sg or WhatsApp +65 9695 0765.'); return; }
+      if (!sb) { say('Sorry, the form isn’t working right now. Please email steve@justbuild.com.sg or call +65 6909 8134.'); return; }
       btn.disabled = true; btn.textContent = 'Sending…'; status.hidden = true;
       const { error } = await sb.from('enquiries').insert({
         name: form.fname.value.trim(),

@@ -10,7 +10,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_ROOT = os.path.join(HERE, '..', 'images', 'projects')
 EMAIL = 'steve@justbuild.com.sg'
-PHONE = '+65 9695 0765'
+PHONE = '+65 6909 8134'
 WA = 'https://wa.me/6596950765'
 ADDRESS = '35B Seah St, Singapore 188391'
 
@@ -187,7 +187,7 @@ def contact():
       <p class="gap">35B Seah St</p>
       <p>Singapore 188391</p>
       <p class="gap"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      <p><a href="tel:+6596950765">{PHONE}</a></p>
+      <p><a href="tel:+6569098134">{PHONE}</a></p>
       <p><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
     <h1 class="label">Tell us about your space</h1>
