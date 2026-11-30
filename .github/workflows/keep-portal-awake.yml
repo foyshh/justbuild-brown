@@ -1,13 +1,13 @@
 # Supabase pauses free projects after about a week with no activity,
 # which would switch off the client login and the contact form. This
-# makes one tiny read every few days so that never happens. It uses
+# makes one tiny read every day so that never happens. It uses
 # only the public key that is already in the website's code, and the
 # database's privacy rules return nothing to it.
 name: Keep client portal awake
 
 on:
   schedule:
-    - cron: '17 3 */3 * *'   # 03:17 UTC every third day
+    - cron: '17 3 * * *'   # 03:17 UTC every day (every 3 days was not enough: it paused in Nov 2026)
   workflow_dispatch:
 
 jobs:
