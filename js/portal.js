@@ -39,6 +39,8 @@
     if (cfg.logins && cfg.logins[u]) return cfg.logins[u];
     return u + '@users.justbuild.com.sg';
   };
+  // Phone typed on the contact form -> WhatsApp number (8-digit SG numbers get 65).
+  const waNumber = (p) => { const d = String(p || '').replace(/\D/g, ''); return d.length === 8 ? '65' + d : d; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = (iso, opts) => {
     if (!iso) return 'Not set';
@@ -394,13 +396,22 @@
                 '<span class="studio-enquiry-meta">' + new Date(q.created_at).toLocaleString('en-SG', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + (q.project_type ? ' · ' + esc(q.project_type) : '') + '</span></div>' +
               '<a class="text-link" href="mailto:' + esc(q.email) + '?subject=' + encodeURIComponent('Your enquiry to Just Build') + '">Reply to ' + esc(q.email) + '</a>' +
             '</div>' +
+            (q.phone ? '<p class="studio-enquiry-meta">Phone: <a class="text-link" href="https://wa.me/' + esc(waNumber(q.phone)) + '" target="_blank" rel="noopener">' + esc(q.phone) + ' (WhatsApp)</a></p>' : '') +
             (q.message ? '<p class="studio-enquiry-msg">' + esc(q.message) + '</p>' : '') +
             '<div class="studio-enquiry-actions">' +
+              (q.lead_status ? '<label class="studio-enquiry-meta">Outcome <select data-lead="' + esc(q.id) + '">' +
+                [['new', 'Not yet known'], ['qualified', 'Good lead'], ['won', 'Became a project'], ['lost', 'Not a fit']].map(o =>
+                  '<option value="' + o[0] + '"' + (q.lead_status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+              '</select></label>' : '') +
               '<button type="button" class="studio-link-btn" data-read="' + esc(q.id) + '" data-val="' + (!q.is_read) + '">' + (q.is_read ? 'Mark as new' : 'Mark as read') + '</button>' +
               '<button type="button" class="studio-delete" data-del-enq="' + esc(q.id) + '">Delete</button>' +
             '</div>' +
           '</li>'
         ).join('') + '</ul>' : '<p class="portal-empty">No enquiries yet. Messages from the Contact page will appear here.</p>');
+      root.querySelectorAll('[data-lead]').forEach(s => s.addEventListener('change', async () => {
+        const { error: err } = await sb.from('enquiries').update({ lead_status: s.value }).eq('id', s.dataset.lead);
+        if (err) failed(err, 'save the outcome'); else notify('Outcome saved');
+      }));
       root.querySelectorAll('[data-read]').forEach(b => b.addEventListener('click', async () => {
         const { error: err } = await sb.from('enquiries').update({ is_read: b.dataset.val === 'true' }).eq('id', b.dataset.read);
         if (err) failed(err, 'update the enquiry'); else viewEnquiries();
