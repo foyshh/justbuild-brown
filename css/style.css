@@ -1510,3 +1510,13 @@ footer address, footer a.plain { font-size: 14px; line-height: 1.7; }
 .service-links a:hover { border-color: var(--c-ink); }
 .service-home-link { margin: 44px 0 0; }
 /* /SEO-PASS */
+
+/* Home statement sits lower on its screen (10 Dec 2026, Foyshal):
+   the words settle toward the bottom of the photo instead of the top. */
+@media (min-width: 701px) {
+  .home-scope .statement { align-items: flex-end; }
+  .home-scope .statement-inner { padding-top: clamp(120px, 22vh, 240px); padding-bottom: clamp(56px, 11vh, 128px); }
+}
+@media (max-width: 700px) {
+  .home-scope .statement-inner { padding-top: 38vh; padding-bottom: 88px; }
+}
